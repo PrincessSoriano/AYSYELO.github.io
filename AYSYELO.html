@@ -1,0 +1,1473 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0a6ba8" />
+<title>AYSYELO</title>
+<style>
+
+/* Login, Create Account, and Admin Access Background */
+.auth-bg{
+    position:fixed;
+    inset:0;
+    background:
+        linear-gradient(
+            rgba(0,0,0,.45),
+            rgba(0,0,0,.45)
+        ),
+        url('https://images.pexels.com/photos/15771556/pexels-photo-15771556.jpeg');
+    background-size:fill;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+img {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.auth-bg {
+    border: none;
+    outline: none;
+}
+
+#app {
+    border: none;
+    outline: none;
+}
+
+.auth-card{
+    max-width:430px;
+    margin:5vh auto 0;
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.88);
+}
+
+html[data-theme="dark"] .auth-card{
+    background:rgba(12,23,35,.88);
+}
+
+
+.btn,
+.card,
+.tabbar button,
+.tabs button,
+input,
+select{
+ transition:all .25s ease;
+}
+
+.btn:hover,
+.tabbar button:hover,
+.tabs button:hover{
+ transform:translateY(-2px);
+ box-shadow:0 0 15px rgba(56,189,248,.6);
+}
+
+.card:hover{
+ box-shadow:0 0 20px rgba(56,189,248,.25);
+ border-color:var(--brand);
+}
+
+input:hover,
+input:focus,
+select:hover,
+select:focus{
+ box-shadow:0 0 12px rgba(56,189,248,.4);
+}
+
+  :root{
+    --bg:#f2f6f9; --surface:#fff; --surface-2:#e8eff5; --ink:#0a1a2a; --muted:#5d7083; --line:#d8e2ea;
+    --brand:#0a6ba8; --brand-ink:#fff; --frost:#23b5d3; --ok:#0f8f4f; --warn:#a86a00; --bad:#c02a2a;
+    --radius:14px; --shadow:0 1px 2px rgba(10,26,42,.06),0 8px 24px rgba(10,26,42,.06);
+  }
+  html[data-theme="dark"]{
+    --bg:#050b13; --surface:#0c1723; --surface-2:#132231; --ink:#e9f2f9; --muted:#8fa4b7; --line:#1c2c3d;
+    --brand:#2b798c; --brand-ink:#01273e; --frost:#7dd3e8; --ok:#3ecf8e; --warn:#f0b429; --bad:#ff7a7a;
+    --shadow:0 1px 2px rgba(57, 57, 57, 0.4),0 10px 30px rgba(4, 27, 68, 0.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);
+       padding-bottom:92px;-webkit-text-size-adjust:100%}
+  h1,h2,h3{margin:0;line-height:1.2;font-family:Manrope,Inter,system-ui,sans-serif}
+  h1{font-size:clamp(1.5rem,4vw,2rem)}
+  h2{font-size:1.125rem}
+  p{margin:0}
+  a{color:var(--brand)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px}
+ 
+ header.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+
+  background:rgba(255,255,255,.85);
+}
+  .topbar-in{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 16px;max-width:960px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;font-weight:700;letter-spacing:.02em}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family:Manrope,sans-serif;
+  font-weight:800;
+}
+
+.logo-img{
+  height:42px;
+  width:auto;
+  display:block;
+  object-fit:contain;
+}
+
+.logo-light{
+  display:block;
+}
+
+.logo-dark{
+  display:none;
+}
+
+html[data-theme="dark"] .logo-light{
+  display:none;
+}
+
+html[data-theme="dark"] .logo-dark{
+  display:block;
+}
+  .logo-light{display:inline} .logo-dark{display:none}
+
+  html[data-theme="dark"] .logo-light{display:none} html[data-theme="dark"] .logo-dark{display:inline}
+  .btn{font:inherit;font-weight:600;border-radius:11px;border:1px solid transparent;padding:11px 16px;cursor:pointer;
+       background:var(--brand);color:var(--brand-ink);min-height:44px;display:inline-flex;align-items:center;
+       justify-content:center;gap:8px;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.small{padding:7px 12px;min-height:36px;font-size:.85rem;border-radius:9px}
+  .btn.danger{background:transparent;color:var(--bad);border-color:var(--line)}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .grid{display:grid;gap:12px}
+  .grid.two{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .stat{display:flex;flex-direction:column;gap:2px}
+  .stat b{font-family:Manrope,sans-serif;font-size:1.5rem;line-height:1.1}
+  .muted{color:var(--muted)}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:4px 10px;
+         border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+  .badge.ok{color:var(--ok)} .badge.warn{color:var(--warn)} .badge.bad{color:var(--bad)}
+  .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+  label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 5px}
+  input,select,textarea{width:100%;font:inherit;padding:11px 12px;border-radius:11px;border:1px solid var(--line);
+                        background:var(--surface-2);color:var(--ink);min-height:44px}
+  input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .sep{height:1px;background:var(--line);margin:14px 0}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);    border-top: none;
+    box-shadow: none;
+          display:flex;justify-content:center;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar button{flex:1;max-width:150px;background:none;border:0;color:var(--muted);font:inherit;font-size:.72rem;
+                 font-weight:600;padding:6px 2px;border-radius:10px;cursor:pointer}
+  .tabbar button[aria-current="page"]{color:var(--brand);background:var(--surface-2)}
+  .tabbar .ico{display:block;font-size:1.15rem;line-height:1.25}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  .scroll{overflow-x:auto}
+  .bar{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+  .bar span{display:block;height:100%;background:var(--brand)}
+  .faq details{border-bottom:1px solid var(--line);padding:12px 0}
+  .faq summary{cursor:pointer;font-weight:600}
+  .notice{padding:10px 12px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line);font-size:.88rem}
+  .notice.bad{border-color:var(--bad);color:var(--bad)}
+  .notice.ok{border-color:var(--ok);color:var(--ok)}
+  .auth-card{max-width:430px;margin:5vh auto 0}
+  .tabs{display:flex;gap:6px;background:var(--surface-2);border:1px solid var(--line);padding:4px;border-radius:12px}
+  .tabs button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:9px;border-radius:9px;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.footer-note {
+    font-size: .78rem;
+    color: var(--muted);
+    text-align: center;
+    padding: 18px 0 20px;
+    margin: 0;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+}
+  @media (min-width:760px){ body{padding-bottom:0} .tabbar{position:sticky;bottom:0;margin-top:18px} }
+
+html[data-theme="dark"] header.topbar{
+ background:#171e26f2;
+ border-bottom:1px solid #000000;
+ box-shadow:0 0 25px rgba(85,201,255,.15);
+}
+
+
+
+#themeBtn{
+ background:#ffffff;
+ color:#111;
+}
+
+html[data-theme="dark"] #themeBtn{
+ background:#242e39f2;
+}
+
+.range-switch{
+ display:flex;
+ gap:8px;
+}
+
+.range-switch button{
+ flex:1;
+ border:none;
+ background:var(--surface-2);
+ color:var(--ink);
+ border-radius:10px;
+ padding:10px;
+ font-weight:600;
+ cursor:pointer;
+}
+
+.range-switch button.active{
+ background:var(--brand);
+ color:white;
+}
+
+.range-switch{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+}
+
+.range-switch button.active{
+ background:var(--brand);
+ color:#fff;
+ box-shadow:0 0 15px rgba(26, 70, 89, 0.45);
+}
+
+/* Remove empty navigation bar and its horizontal line */
+.tabbar:empty {
+    display: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.res-check{
+ width:auto !important;
+ min-height:auto !important;
+ padding:0 !important;
+ background:none !important;
+ border:none !important;
+ border-radius:0 !important;
+ box-shadow:none !important;
+ outline:none !important;
+}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+<div class="brand">
+  <span class="logo-badge">AYSYELO</span>
+
+</div>
+    <div class="row">
+      <button class="btn ghost small" data-act="theme" id="themeBtn" type="button">Dark</button>
+      <button class="btn ghost small" data-act="admin-toggle" id="adminBtn" type="button">Admin</button>
+    </div>
+  </div>
+</header>
+
+<main id="app" class="wrap"></main>
+<nav class="tabbar" id="tabs"></nav>
+
+<script>
+/* =====================================================================
+   AYSYELO Ice Inventory Tracker - single file prototype
+   Storage: localStorage (per browser/device). See the notes below the
+   code for what has to move to a server before real customers use it.
+   ===================================================================== */
+
+const CONFIG = {
+ facebook: 'https://m.me/juan.port.2025',
+ reserveUrl: 'https://aysyelo.example/reserve',
+ paymentQR: 'images/qr-payment.png', 
+ adminCode: '3925',
+ holdHours: 24
+};
+
+const DB_KEY = 'aysyelo:db:v1';
+const REMEMBER_KEY = 'aysyelo:phone';
+const THEME_KEY = 'aysyelo:theme';
+let tempSession = null;
+
+const seed = () => ({
+  price: 25,
+  capacity: 400,
+  stock: 320,
+  production: { water: 1500, ice: 300 },
+  accounts: [],
+  reservations: [],
+  sales: [],
+  session: null,
+  admin: false,
+  route: 'dashboard',
+  authTab: 'login',
+  range: 'month',
+  selectMode: false,
+  flash: null
+});
+
+let db = loadDb();
+function loadDb() {
+  try {
+    const raw = localStorage.getItem(DB_KEY);
+    return raw ? Object.assign(seed(), JSON.parse(raw)) : seed();
+  } catch (e) { return seed(); }
+}
+function save() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+
+/* ---------- helpers ---------- */
+const esc   = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '₱' + Number(n || 0).toLocaleString('en-PH', { maximumFractionDigits: 2 });
+const uid   = p => p + Math.random().toString(36).slice(2, 8);
+const digits   = s => String(s || '').replace(/\D/g, '');
+const normPhone = s => { let d = digits(s); if (d.startsWith('63')) d = '0' + d.slice(2); return d; };
+const fmtDate = iso => new Date(iso).toLocaleString('en-PH', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' });
+const dayKey  = d => new Date(d).toISOString().slice(0, 10);
+const localDT = d => { const p = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+const currentAccount = () => { const id = db.session || tempSession; return id ? db.accounts.find(a => a.id === id) : null; };
+const isAdmin  = () => !!db.admin;
+const stockStatus = () => db.stock <= 0
+  ? { label: 'Sold out', cls: 'bad' }
+  : db.stock <= Math.max(1, Math.round(db.capacity * 0.12))
+    ? { label: 'Low stock', cls: 'warn' }
+    : { label: 'Available', cls: 'ok' };
+const costInfo = () => {
+  const p = db.production;
+  const total = (Number(p.water)||0);
+  const Ice = Number(p.Ice) || 0;
+  const per = Ice > 0 ? total / Ice : 0;
+  return { total, Ice, per, margin: db.price - per };
+};
+
+function sumSales(range){
+
+    const now = new Date();
+
+    const rows = db.sales.filter(s => {
+
+        const d = new Date(s.at);
+
+        // TODAY
+        if(range === 'day'){
+            return dayKey(d) === dayKey(now);
+        }
+
+        // THIS WEEK
+        if(range === 'week'){
+
+            const startOfWeek = new Date(now);
+            startOfWeek.setHours(0,0,0,0);
+
+            const day = startOfWeek.getDay();
+            startOfWeek.setDate(startOfWeek.getDate() - day);
+
+            return d >= startOfWeek;
+        }
+
+        // THIS MONTH
+        if(range === 'month'){
+            return (
+                d.getMonth() === now.getMonth() &&
+                d.getFullYear() === now.getFullYear()
+            );
+        }
+
+        // THIS YEAR
+        if(range === 'year'){
+            return d.getFullYear() === now.getFullYear();
+        }
+
+        return true;
+
+    });
+
+    return {
+        Ice: rows.reduce((a,r)=>a+r.Ice,0),
+        revenue: rows.reduce((a,r)=>a+r.revenue,0),
+        count: rows.length
+    };
+}
+function last7() {
+  const out = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const k = dayKey(d);
+    const rows = db.sales.filter(s => dayKey(s.at) === k);
+    out.push({ label: d.toLocaleDateString('en-PH', { weekday: 'short' }),
+               revenue: rows.reduce((a, r) => a + r.revenue, 0) });
+  }
+  return out;
+}
+
+/* ---------- holds that have expired ---------- */
+(function releaseExpiredHolds() {
+  const cutoff = Date.now() - CONFIG.holdHours * 3600e3;
+  let changed = false;
+  db.reservations.forEach(r => {
+    if (r.status === 'pending' && new Date(r.createdAt).getTime() < cutoff) {
+      r.status = 'cancelled';
+      r.note = 'Auto-released after the hold window';
+      db.stock += r.Ice;
+      changed = true;
+    }
+  });
+  if (changed) save();
+})();
+
+/* ---------- state changes ---------- */
+function flash(text, cls = '') { db.flash = { text, cls }; save(); render(); }
+function setRoute(route) { db.route = route; db.flash = null; save(); render(); }
+function logout() {
+  db.session = null; tempSession = null; db.route = 'dashboard'; db.admin = false;
+  flash('You are logged out. Your reserved Ice stay held under your account.', '');
+}
+
+/* ---------- views: auth ---------- */
+function viewAuth() {
+  const remembered = localStorage.getItem(REMEMBER_KEY) || '';
+  const tab = db.authTab;
+return `
+<div class="auth-bg"></div>
+
+<section class="card auth-card">
+    <h1>Reserve Ice, not guesses.</h1>
+    <p class="muted" style="margin-top:6px">Live stock, live price, one account per mobile number.</p>
+    <div class="tabs" style="margin:16px 0">
+      <button type="button" data-act="authtab" data-tab="login"    aria-selected="${tab === 'login'}">Log in</button>
+      <button type="button" data-act="authtab" data-tab="register" aria-selected="${tab === 'register'}">Create account</button>
+    </div>
+    ${tab === 'login' ? loginForm(remembered) : registerForm()}
+    <div class="sep"></div>
+    <p class="muted" style="font-size:.82rem">
+  </section>`;
+}
+
+const loginForm = remembered => `
+  <form data-act="login">
+    <label for="lphone">Mobile number</label>
+    <input id="lphone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+           value="${esc(remembered)}" placeholder="09XX XXX XXXX" required />
+    <label for="lpin">PIN</label>
+    <input id="lpin" name="pin" type="password" inputmode="numeric" autocomplete="current-password"
+           placeholder="Your 4-digit PIN" required />
+    <label style="margin-top:12px;display:flex;gap:9px;align-items:center;font-weight:500">
+      <input type="checkbox" name="remember" style="width:auto;min-height:0" ${remembered ? 'checked' : ''} />
+      Remember my account
+    </label>
+    <button class="btn" style="width:100%;margin-top:14px">Log in</button>
+  </form>`;
+
+const registerForm = () => `
+  <form data-act="register">
+    <label for="rname">Your name</label>
+    <input id="rname" name="name" autocomplete="name" placeholder="Full name" required />
+    <label for="rphone">Mobile number</label>
+    <input id="rphone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+           placeholder="09XX XXX XXXX" required />
+    <label for="rpin">Create a PIN</label>
+    <input id="rpin" name="pin" type="password" inputmode="numeric" placeholder="4 to 6 digits" required />
+    <p class="muted" style="margin-top:8px;font-size:.82rem">
+      One account per mobile number, so your reservations and stock holds stay in one place.
+    </p>
+    <label style="margin-top:12px;display:flex;gap:9px;align-items:center;font-weight:500">
+      <input type="checkbox" name="remember" style="width:auto;min-height:0" checked />
+      Remember my account on this phone
+    </label>
+    <button class="btn" style="width:100%;margin-top:14px">Create my account</button>
+  </form>`;
+
+function viewGate() {
+return `
+<div class="auth-bg"></div>
+
+<section class="card auth-card">
+    <h1>Admin access</h1>
+    <p class="muted" style="margin-top:6px">Enter the shop's admin code.</p>
+    <form data-act="gate" style="margin-top:14px">
+      <label for="code">Admin code</label>
+      <input id="code" name="code" type="password" inputmode="numeric" required />
+      <button class="btn" style="width:100%;margin-top:14px">Open dashboard</button>
+      <button class="btn ghost" style="width:100%;margin-top:8px" type="button" data-act="admin-toggle">Cancel</button>
+    </form>
+  </section>`;
+}
+
+/* ---------- views: customer ---------- */
+function viewCustomer(acc) {
+ if (db.route === 'reservations') return viewMyReservations(acc);
+ if (db.route === 'help') return viewHelp(acc);
+ if (db.route === 'account') return viewAccount(acc);
+ if (db.route === 'edit-account') return viewEditAccount(acc);
+ return viewDashboard(acc);
+}
+
+function viewEditAccount(acc) {
+ return `
+ <section style="padding:18px 0 12px">
+  <h1>Edit Profile</h1>
+ </section>
+
+ <section class="card">
+  <form data-act="save-profile">
+
+   <label>Name</label>
+   <input
+    name="name"
+    value="${esc(acc.name)}"
+    required
+   >
+
+<label>Mobile Number</label>
+<input
+ name="phone"
+ value="${esc(acc.phone)}"
+ readonly
+>
+
+   <label>New PIN</label>
+   <input
+    type="password"
+    name="pin"
+    value="${esc(acc.pin)}"
+    required
+   >
+
+   <button class="btn" style="width:100%;margin-top:14px">
+    Save Changes
+   </button>
+<button
+ class="btn ghost"
+ type="button"
+ data-act="route"
+ data-route="account"
+ style="width:100%;margin-top:8px;">
+ Back
+</button>
+  </form>
+ </section>
+ `;
+}
+
+function viewDashboard(acc) {
+  const st = stockStatus();
+  const mine = db.reservations.filter(r => r.accountId === acc.id && (r.status === 'pending' || r.status === 'ready'));
+  const next = mine[mine.length - 1];
+  const pct = Math.min(100, Math.round(db.stock / Math.max(1, db.capacity) * 100));
+  return `
+  <section style="padding:18px 0 12px">
+    <div class="between">
+      <div>
+        <h1>Kumusta, ${esc(acc.name.split(' ')[0])}.</h1>
+        <p class="muted">This is the freezer right now.</p>
+      </div>
+      <span class="badge ${st.cls}"><i class="dot"></i>${st.label}</span>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <div class="card stat">
+      <small class="muted">Stock on hand</small>
+      <b>${db.stock} Ice</b>
+      <small class="muted">of ${db.capacity} freezer capacity</small>
+      <div class="bar"><span style="width:${pct}%"></span></div>
+    </div>
+    <div class="card stat">
+      <small class="muted">Price per ice</small>
+      <b>${money(db.price)}</b>
+      <small class="muted">Same price for pickup, no booking fee</small>
+    </div>
+  </section>
+
+  ${next ? `<section class="card" style="margin-top:12px">
+    <div class="between">
+      <div>
+        <h2>Your hold: ${next.Ice} Ice</h2>
+        <p class="muted"><small>Code ${esc(next.code)} · pickup ${fmtDate(next.when)}</small></p>
+      </div>
+      <span class="badge ${next.status === 'ready' ? 'ok' : 'warn'}">${next.status === 'ready' ? 'Ready for pickup' : 'Held'}</span>
+    </div>
+  </section>` : ''}
+
+  <section class="card" style="margin-top:12px">
+    <h2>Reserve for pickup</h2>
+    <p class="muted" style="margin-top:4px"><small>Ice are held ${CONFIG.holdHours} hours, then released back to stock.</small></p>
+    <form data-act="reserve">
+      <label for="Ice">How many Ice?</label>
+      <input id="Ice" name="Ice" type="number" min="1" max="${Math.max(1, db.stock)}" value="1"
+             inputmode="numeric" required ${db.stock === 0 ? 'disabled' : ''} />
+      <label for="when">Pickup time</label>
+      <input id="when" name="when" type="datetime-local" required />
+      <label for="method">How will you pay?</label>
+<select id="method" name="method">
+ <option value="Cash on pickup">Cash on pickup</option>
+ <option value="E-wallet">E-wallet</option>
+</select>
+      <p class="muted" style="margin-top:8px"><small>Total: <b id="total">${money(db.price)}</b></small></p>
+      <button class="btn" style="width:100%;margin-top:12px" ${db.stock === 0 ? 'disabled' : ''}>
+        ${db.stock === 0 ? 'Sold out right now' : 'Reserve my ice'}
+      </button>
+    </form>
+  </section>
+
+<section
+ id="ewalletQR"
+ class="card"
+ style="margin-top:12px;text-align:center;display:none;">
+ <h2>E-Wallet Payment</h2>
+
+ <img
+   src="qr.jpg"
+   alt="QR"
+   style="
+     width:100%;
+     max-width:260px;
+     height:auto;
+     border-radius:12px;
+     background:#fff;
+     padding:10px;
+     margin:12px auto;
+     display:block;
+   "
+ >
+
+ <p class="muted">
+   Scan this QR code.
+ </p>
+
+ <p class="muted" style="font-size:.82rem;margin-top:8px">
+   Save your payment receipt and show it upon pickup.
+ </p>
+</section>`;
+}
+
+function viewMyReservations(acc) {
+  const mine = db.reservations.filter(r => r.accountId === acc.id).slice().reverse();
+  const label = { pending: 'Held', ready: 'Ready for pickup', 'picked-up': 'Collected', cancelled: 'Cancelled' };
+  const cls   = { pending: 'warn', ready: 'ok', 'picked-up': 'ok', cancelled: 'bad' };
+  return `
+<section style="padding:18px 0 12px">
+<div class="between">
+ <div>
+  <h1>My reservations</h1>
+  <p class="muted">Every hold, with the code you show at the freezer.</p>
+ </div>
+
+ <div class="row">
+  ${db.selectMode ? `
+   <button
+    class="btn danger small"
+    type="button"
+    data-act="delete-selected">
+    Delete
+   </button>
+  ` : ''}
+
+  <button
+   class="btn ghost small"
+   type="button"
+   data-act="toggle-select">
+   ${db.selectMode ? 'Cancel' : 'Select'}
+  </button>
+ </div>
+</div>
+
+</div>
+</section>
+  ${mine.length === 0 ? `<div class="card" style="position:relative;padding-top:34px;"><p class="muted">Nothing reserved yet. Your first hold takes about ten seconds.</p>
+      <button class="btn" style="margin-top:12px" data-act="route" data-route="dashboard">Reserve ice</button></div>` : ''}
+  <div class="grid">
+    ${mine.map(r => `
+<div class="card" style="position:relative;padding-top:45px;">        <div class="between">
+          <div>
+${db.selectMode ? `
+<div style="
+position:absolute;
+top:15px;
+left:15px;
+z-index:5;
+background:transparent;
+">
+ <input
+  type="checkbox"
+  class="res-check"
+  value="${r.id}">
+</div>
+` : ''}
+            <h2>${r.Ice} Ice · ${money(r.total)}</h2>
+            <p class="muted"><small>Code ${esc(r.code)} · ${esc(r.method)} · pickup ${fmtDate(r.when)}</small></p>
+            ${r.note ? `<p class="muted"><small>${esc(r.note)}</small></p>` : ''}
+          </div>
+          <span class="badge ${cls[r.status]}">${label[r.status]}</span>
+        </div>
+<div class="row" style="margin-top:12px">
+
+ ${r.status === 'pending' ? `
+ <button class="btn ghost small" type="button"
+  data-act="cancel-res"
+  data-id="${r.id}">
+  Cancel and release
+ </button>
+ ` : ''}
+</div>
+
+      </div>`).join('')}
+  </div>`;
+}
+
+function viewHelp() {
+  const faqs = [
+    ['Do I need an account to reserve?',
+     'Yes. One account per mobile number, so a hold is always tied to a person and a phone we can reach.'],
+    ['How long is my ice held?',
+     `Ice are held for ${CONFIG.holdHours} hours from the moment you reserve. After that they go back to stock automatically, so nothing sits unsold in the freezer.`],
+    ['What if the stock runs out before my pickup?',
+     'The live count is what you reserve against, so a confirmed hold is protected. If frost loss makes a shortfall, we call the number on your account before your pickup time.'],
+    ['Can I pay in advance?',
+     'Any e-wallet and cash on pickup all work. For wallet payments send to ' + CONFIG.phone + ' and keep the reference number.'],
+    ['Can someone else collect for me?',
+     'Give them your reservation code. The code is what the freezer checks, not the name.'],
+    ['How do I change my number or PIN?',
+     'Message us on Facebook or call ' + CONFIG.phone + '. Because one number maps to one account, we change it for you rather than letting a second account appear.']
+  ];
+  return `
+  <section style="padding:18px 0 12px"><h1>Help &amp; support</h1>
+    <p class="muted">The rules people actually ask about.</p></section>
+  <section class="card faq">
+    ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p class="muted" style="margin-top:8px">${esc(a)}</p></details>`).join('')}
+  </section>
+  <section class="card" style="margin-top:12px">
+    <h2>Still stuck?</h2>
+    <p class="muted" style="margin-top:4px">A person answers, not a bot.</p>
+    <div class="row" style="margin-top:12px">
+<a
+ href="https://www.facebook.com/princessjoy.soriano.18"
+ target="_blank"
+ rel="noopener">
+
+<img
+ src="https://i.pinimg.com/736x/29/03/a4/2903a40b5c780e6aeff3bd42479cf88d.jpg"
+ alt="Facebook"
+ style="
+ width:90px;
+ height:90px;
+ display:block;
+ margin:auto;
+">
+</a>  
+</div>
+  </section>`;
+}
+
+function viewAccount(acc) {
+  const mine = db.reservations.filter(r => r.accountId === acc.id);
+  return `
+  <section style="padding:18px 0 12px"><h1>My account</h1></section>
+  <section class="card">
+    <div class="between"><div><h2>${esc(acc.name)}</h2>
+      <p class="muted"><small>${esc(acc.phone)}</small></p></div>
+      <span class="badge ${acc.status === 'blocked' ? 'bad' : 'ok'}">${acc.status === 'blocked' ? 'Blocked' : 'Active'}</span></div>
+    <div class="sep"></div>
+    <p class="muted"><small>Member since ${new Date(acc.createdAt).toLocaleDateString('en-PH',{month:'long',year:'numeric'})} ·
+      ${mine.length} reservation${mine.length === 1 ? '' : 's'} ·
+      ${db.reservations.filter(r => r.accountId === acc.id && (r.status === 'pending' || r.status === 'ready')).length} open hold(s)</small></p>
+<div class="row" style="margin-top:14px">
+ <button class="btn ghost" type="button" data-act="logout">Log out</button>
+ <button class="btn" type="button" data-act="edit-account">
+ Edit Profile
+ </button>
+</div>
+
+  </section>
+  <section class="card" style="margin-top:12px">
+    <h2>Remembered on this phone</h2>
+    <p class="muted" style="margin-top:4px"><small>Logging out also forgets the number on this device.
+      Log back in with the "Remember my account" box ticked to keep it.</small></p>
+  </section>`;
+}
+
+/* ---------- views: admin ---------- */
+function viewAdmin() {
+  if (db.route === 'inventory')    return viewAdminInventory();
+  if (db.route === 'reservations') return viewAdminReservations();
+  if (db.route === 'customers')    return viewAdminCustomers();
+  if (db.route === 'costs')        return viewAdminCosts();
+  if (db.route === 'qr')           return viewAdminQR();
+  return viewAdminOverview();
+}
+
+function viewAdminOverview() {
+  const s = sumSales(db.range);
+  const held = db.reservations.filter(r => r.status === 'pending' || r.status === 'ready')
+                              .reduce((a, r) => a + r.Ice, 0);
+  const c = costInfo();
+  const week = last7();
+  const peak = Math.max(1, ...week.map(d => d.revenue));
+  const pct = Math.min(100, Math.round(db.stock / Math.max(1, db.capacity) * 100));
+  const open = db.reservations.filter(r => r.status === 'pending' || r.status === 'ready');
+  return `
+  <section style="padding:18px 0 12px">
+    <div class="between">
+      <div><h1>Shop overview</h1><p class="muted">Stock, money and what is waiting at the counter.</p></div>
+<div class="range-switch">
+
+<button
+type="button"
+class="${db.range==='day'?'active':''}"
+data-act="range"
+data-range="day">
+Today
+</button>
+
+<button
+type="button"
+class="${db.range==='week'?'active':''}"
+data-act="range"
+data-range="week">
+Week
+</button>
+
+<button
+type="button"
+class="${db.range==='month'?'active':''}"
+data-act="range"
+data-range="month">
+Month
+</button>
+
+<button
+type="button"
+class="${db.range==='year'?'active':''}"
+data-act="range"
+data-range="year">
+Year
+</button>
+
+</div>
+      </select>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <div class="card stat"><small class="muted">Ice in the freezer</small><b>${db.stock}</b>
+      <small class="muted">${pct}% of ${db.capacity} capacity · ${held} held by customers</small>
+      <div class="bar"><span style="width:${pct}%"></span></div></div>
+    <div class="card stat"><small class="muted">Revenue, ${db.range === 'day' ? 'today' : db.range === 'month' ? 'this month' : 'this year'}</small>
+      <b>${money(s.revenue)}</b><small class="muted">${s.Ice} Ice across ${s.count} pickup(s)</small></div>
+    <div class="card stat"><small class="muted">Your cost per Ice</small><b>${money(c.per)}</b>
+      <small class="muted">Margin ${money(c.margin)} per Ice at ${money(db.price)}</small></div>
+    <div class="card stat"><small class="muted">Open reservations</small><b>${open.length}</b>
+      <small class="muted">${open.filter(r => r.status === 'ready').length} ready to collect</small></div>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <h2>Last 7 days</h2>
+    <div style="margin-top:12px">
+      ${week.map(d => `<div style="margin-bottom:10px">
+        <div class="between"><small class="muted">${d.label}</small><small>${money(d.revenue)}</small></div>
+        <div class="bar"><span style="width:${Math.round(d.revenue / peak * 100)}%"></span></div>
+      </div>`).join('')}
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <div class="between"><h2>Waiting for pickup</h2>
+      <button class="btn ghost small" type="button" data-act="route" data-route="reservations">All reservations</button></div>
+    ${open.length === 0 ? `<p class="muted" style="margin-top:10px">Nothing open. Every hold has been collected or released.</p>` : `
+    <div class="scroll" style="margin-top:10px"><table>
+      <thead><tr><th>Code</th><th>Customer</th><th>ice</th><th>Pickup</th><th></th></tr></thead>
+      <tbody>${open.map(r => {
+        const a = db.accounts.find(x => x.id === r.accountId);
+        return `<tr><td>${esc(r.code)}</td><td>${esc(a ? a.name : 'Deleted account')}<br><small class="muted">${esc(a ? a.phone : '')}</small></td>
+          <td>${r.ice}</td><td>${fmtDate(r.when)}</td>
+          <td><button class="btn ghost small" type="button" data-act="res-picked" data-id="${r.id}">Collected</button></td></tr>`;
+      }).join('')}</tbody>
+    </table></div>`}
+  </section>`;
+}
+
+function viewAdminInventory() {
+  const pct = Math.min(100, Math.round(db.stock / Math.max(1, db.capacity) * 100));
+  return `
+  <section style="padding:18px 0 12px"><h1>Inventory &amp; price</h1>
+    <p class="muted">What the customer dashboard reads from.</p></section>
+
+  <section class="card">
+    <div class="between"><div><h2>${db.stock} Ice on hand</h2>
+      <small class="muted">${pct}% of ${db.capacity} capacity used</small></div>
+      <span class="badge ${stockStatus().cls}">${stockStatus().label}</span></div>
+    <div class="bar"><span style="width:${pct}%"></span></div>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <h2>Set the numbers</h2>
+    <form data-act="inventory">
+      <label for="stock">Ice in stock</label>
+      <input id="stock" name="stock" type="number" min="0" value="${db.stock}" required inputmode="numeric" />
+      <label for="capacity">Freezer capacity </label>
+      <input id="capacity" name="capacity" type="number" min="1" value="${db.capacity}" required inputmode="numeric" />
+      <label for="price">Price per ice (₱)</label>
+      <input id="price" name="price" type="number" min="0" step="0.01" value="${db.price}" required inputmode="decimal" />
+      <button class="btn" style="width:100%;margin-top:14px">Save inventory</button>
+    </form>
+  </section>`;
+}
+
+function viewAdminReservations() {
+  const all = db.reservations.slice().reverse();
+  const label = { pending: 'Held', ready: 'Ready', 'picked-up': 'Collected', cancelled: 'Cancelled' };
+  const cls   = { pending: 'warn', ready: 'ok', 'picked-up': 'ok', cancelled: 'bad' };
+  return `
+<section style="padding:18px 0 12px">
+ <div class="between">
+
+  <div>
+   <h1>Reservations</h1>
+   <p class="muted">
+    Mark it ready when you set it aside, collected when the money is in.
+   </p>
+  </div>
+
+  <button
+   class="btn ghost small"
+   type="button"
+   data-act="toggle-select">
+
+   ${db.selectMode ? 'Cancel' : 'Select'}
+
+  </button>
+
+ </div>
+</section>
+  ${all.length === 0 ? `<div class="card" style="position:relative;padding-top:45px;"><p class="muted">No reservations yet.</p></div>` : `
+<div class="grid">
+
+${db.selectMode ? `
+<div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+ <button
+  class="btn danger small"
+  type="button"
+  data-act="delete-selected">
+  Delete
+ </button>
+</div>
+` : ''}
+    ${all.map(r => {
+      const a = db.accounts.find(x => x.id === r.accountId);
+
+      return `<div class="card" style="position:relative;padding-top:45px;">
+  
+        ${db.selectMode ? `
+<div style="
+ position:absolute;
+ top:15px;
+ left:15px;
+ z-index:5;
+">
+ <input
+  type="checkbox"
+  class="res-check"
+  value="${r.id}">
+</div>
+` : ''}        
+ <div class="between">
+            <h2>${r.Ice} Ice · ${money(r.total)}</h2>
+            <p class="muted"><small>${esc(a ? a.name : 'Deleted account')} · ${esc(a ? a.phone : '')}</small></p>
+            <p class="muted"><small>Code ${esc(r.code)} · ${esc(r.method)} · pickup ${fmtDate(r.when)}</small></p>
+            ${r.note ? `<p class="muted"><small>${esc(r.note)}</small></p>` : ''}
+          </div>
+          <span class="badge ${cls[r.status]}">${label[r.status]}</span>
+        </div>
+        <div class="row" style="margin-top:12px">
+          ${r.status === 'pending' ? `<button class="btn ghost small" type="button" data-act="res-ready" data-id="${r.id}">Mark ready</button>` : ''}
+          ${r.status !== 'picked-up' && r.status !== 'cancelled' ? `<button class="btn small" type="button" data-act="res-picked" data-id="${r.id}">Collected &amp; paid</button>` : ''}
+          ${r.status !== 'cancelled' && r.status !== 'picked-up' ? `<button class="btn danger small" type="button" data-act="res-cancel" data-id="${r.id}">Cancel, release stock</button>` : ''}
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`}`;
+}
+
+
+
+function viewAdminCustomers() {
+  const rows = db.accounts.slice().reverse();
+  return `
+  <section style="padding:18px 0 12px"><h1>Customers</h1>
+    <p class="muted">One account per number. Blocking keeps the number on file but stops new holds.</p></section>
+  ${rows.length === 0 ? `<div class="card"><p class="muted">No accounts yet.</p></div>` : `
+  <section class="card scroll">
+    <table>
+      <thead><tr><th>Name</th><th>Number</th><th>Holds</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        ${rows.map(a => {
+          const open = db.reservations.filter(r => r.accountId === a.id && (r.status === 'pending' || r.status === 'ready')).length;
+          const bought = db.reservations.filter(r => r.accountId === a.id && r.status === 'picked-up').reduce((s, r) => s + r.Ice, 0);
+          return `<tr>
+            <td><b>${esc(a.name)}</b><br><small class="muted">since ${new Date(a.createdAt).toLocaleDateString('en-PH')}</small></td>
+            <td>${esc(a.phone)}</td>
+            <td>${open} open<br><small class="muted">${bought} Ice collected</small></td>
+            <td><span class="badge ${a.status === 'blocked' ? 'bad' : 'ok'}">${a.status === 'blocked' ? 'Blocked' : 'Active'}</span></td>
+            <td><button class="btn ghost small" type="button" data-act="block" data-id="${a.id}">
+              ${a.status === 'blocked' ? 'Unblock' : 'Block'}</button></td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </section>`}`;
+}
+
+function viewAdminCosts() {
+  const c = costInfo();
+  const p = db.production;
+  return `
+  <section style="padding:18px 0 12px"><h1>Production cost</h1>
+    <p class="muted">What one ice actually costs you, so the price is a decision and not a guess.</p></section>
+
+  <section class="grid two">
+    <div class="card stat"><small class="muted">Total production cost</small><b>${money(c.total)}</b>
+      <small class="muted">for ${c.Ice} Ice produced</small></div>
+    <div class="card stat"><small class="muted">Cost per ice</small><b>${money(c.per)}</b>
+      <small class="muted">selling at ${money(db.price)} leaves ${money(c.margin)}</small></div>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <h2>Costs for the batch</h2>
+    <form data-act="costs">
+      <label for="water">Water</label>
+      <input id="water" name="water" type="number" min="0" step="0.01" value="${p.water}" inputmode="decimal" />
+      <label for="IceMade">Ice produced in this batch</label>
+      <input id="IceMade" name="IceMade" type="number" min="1" value="${p.Ice}" required inputmode="numeric" />
+      <button class="btn" style="width:100%;margin-top:14px">Save and recalculate</button>
+    </form>
+    <p class="muted" style="margin-top:12px;font-size:.82rem">
+      At ${money(db.price)} a Ice you keep ${money(c.margin)} per ice, about
+      ${c.per > 0 ? Math.round((c.margin / db.price) * 100) : 0}% of the selling price.
+    </p>
+  </section>`;
+}
+
+function viewAdminQR() {
+  const src = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=12&data=' + encodeURIComponent(CONFIG.reserveUrl);
+  return `
+  <section style="padding:18px 0 12px"><h1>Pickup QR</h1>
+  <section class="card" style="text-align:center">
+    <img src="${src}" alt="QR code that opens the AYSYELO reservation page" width="320" height="320"
+         style="width:100%;max-width:320px;height:auto;border-radius:12px;background:#fff;padding:8px" />
+    <p class="muted" style="margin-top:10px;font-size:.82rem">Points at:<br>${esc(CONFIG.reserveUrl)}</p>
+    <div class="row" style="justify-content:center;margin-top:14px">
+      <a class="btn" href="${src}" target="_blank" rel="noopener">Open full size</a>
+      <a class="btn ghost" href="${src}" download="aysyelo-qr.png">Download</a>
+    </div>
+    <p class="muted" style="margin-top:12px;font-size:.78rem">
+      Change the link in CONFIG.reserveUrl (top of the script) and this code regenerates.
+    </p>
+  </section>`;
+}
+
+/* ---------- tabs ---------- */
+function renderTabs(acc) {
+  const tabs = document.getElementById('tabs');
+  if (db.route === 'gate' && !db.admin) { tabs.innerHTML = ''; return; }
+  const sets = {
+    admin: [['overview','▦','Overview'],['inventory','❄','Inventory'],['reservations','☰','Orders'],
+            ['customers','◕','Customers'],['costs','₱','Costs'],['qr','▣','QR']],
+    customer: [['dashboard','❄','Stock'],['reservations','☰','My ice'],['help','?','Help'],['account','◕','Account']]
+  };
+  const items = db.admin ? sets.admin : (acc ? sets.customer : null);
+  if (!items) { tabs.innerHTML = ''; return; }
+  tabs.innerHTML = items.map(([route, ico, label]) => `
+    <button type="button" data-act="route" data-route="${route}" ${db.route === route ? 'aria-current="page"' : ''}>
+      <span class="ico">${ico}</span>${label}
+    </button>`).join('');
+}
+
+/* ---------- render ---------- */
+function render() {
+  const acc = currentAccount();
+const themeBtn = document.getElementById('themeBtn');
+
+themeBtn.innerHTML =
+document.documentElement.dataset.theme === 'dark'
+? `<img src="https://static.vecteezy.com/system/resources/thumbnails/025/505/530/small_2x/sun-icon-black-line-drawing-or-doodle-logo-sunlight-symbol-weather-element-png.png" alt="Light Mode" style="width:22px;height:22px;">`
+: `<img src="https://static.vecteezy.com/system/resources/previews/017/263/858/original/moon-logo-vektor-vector.jpg" alt="Dark Mode" style="width:22px;height:22px;">`;
+const adminBtn = document.getElementById('adminBtn');
+
+if (db.admin) {
+    adminBtn.textContent = 'Exit';
+} else if (db.route === 'gate') {
+    adminBtn.textContent = 'Back';
+} else {
+    adminBtn.textContent = 'Admin';
+}
+
+  let html = '';
+  if (db.flash) html += `<div class="notice ${esc(db.flash.cls || '')}" style="margin:12px 0">${esc(db.flash.text)}</div>`;
+
+  if (db.route === 'gate' && !db.admin) html += viewGate();
+  else if (db.admin)                    html += viewAdmin();
+  else if (!acc)                        html += viewAuth();
+  else                                  html += viewCustomer(acc);
+
+  document.getElementById('app').innerHTML =
+    html + `<p class="footer-note"> · ${esc(CONFIG.email)} · ${esc(CONFIG.phone)}</p>`;
+  renderTabs(acc);
+
+  const when = document.getElementById('when');
+  if (when && !when.value) when.value = localDT(new Date(Date.now() + 2 * 3600e3));
+}
+const paymentMethod = document.getElementById('method');
+const qrCard = document.getElementById('ewalletQR');
+
+if (paymentMethod && qrCard) {
+    qrCard.style.display =
+        paymentMethod.value === 'E-wallet'
+        ? 'block'
+        : 'none';
+}
+
+/* ---------- actions: authentication ---------- */
+function doLogin(d) {
+  const phone = normPhone(d.phone), pin = String(d.pin || '');
+  const acc = db.accounts.find(a => a.phone === phone);
+  if (!acc)          return flash('No account found for that number. Create one first.', 'bad');
+  if (acc.pin !== pin) return flash('That PIN does not match. Try again.', 'bad');
+  if (acc.status === 'blocked') return flash('This account is blocked. Message us and we will sort it out.', 'bad');
+  if (d.remember) {
+    db.session = acc.id;
+    tempSession = null;
+    localStorage.setItem(REMEMBER_KEY, acc.phone);
+  } else {
+    tempSession = acc.id;
+    db.session = null;
+    localStorage.removeItem(REMEMBER_KEY);
+  }
+  db.route = 'dashboard';
+  flash(`Welcome back, ${acc.name.split(' ')[0]}.`, 'ok');
+}
+
+function doRegister(d) {
+  const name = String(d.name || '').trim();
+  const phone = normPhone(d.phone);
+  const pin = String(d.pin || '');
+  if (name.length < 2)           return flash('Enter the name we should call you.', 'bad');
+  if (phone.length < 10)         return flash('Enter a complete mobile number, like 09171234567.', 'bad');
+  if (!/^\d{4,6}$/.test(pin))    return flash('Your PIN must be 4 to 6 digits.', 'bad');
+  if (db.accounts.some(a => a.phone === phone))
+    return flash('That number already has an account. Log in instead, one number per account.', 'bad');
+
+  const acc = { id: uid('acc-'), name, phone, pin, status: 'active', createdAt: new Date().toISOString() };
+  db.accounts.push(acc);
+  if (d.remember) { db.session = acc.id; tempSession = null; localStorage.setItem(REMEMBER_KEY, phone); }
+  else            { tempSession = acc.id; db.session = null; }
+  db.route = 'dashboard';
+  db.authTab = 'login';
+  flash(`Account created for ${phone}. You can reserve now.`, 'ok');
+}
+
+function saveProfile(d) {
+ const acc = currentAccount();
+
+ if (!acc) return;
+
+ const name = d.name.trim();
+ const phone = normPhone(d.phone);
+ const pin = String(d.pin);
+
+ const duplicate = db.accounts.find(a =>
+  a.phone === phone && a.id !== acc.id
+ );
+
+ if (duplicate) {
+  return flash(
+   'That mobile number is already being used.',
+   'bad'
+  );
+ }
+
+ acc.name = name;
+ acc.phone = phone;
+ acc.pin = pin;
+
+ save();
+
+ db.route = 'account';
+
+ flash(
+  'Profile updated successfully.',
+  'ok'
+ );
+}
+
+function doGate(d) {
+  if (String(d.code || '') !== String(CONFIG.adminCode)) return flash('That admin code is wrong.', 'bad');
+  db.admin = true;
+  db.route = 'overview';
+  flash('Admin dashboard open on this device.', 'ok');
+}
+
+/* ---------- actions: customer ---------- */
+function doReserve(d) {
+  const acc = currentAccount();
+  if (!acc) return flash('Log in first.', 'bad');
+  const Ice = Math.floor(Number(d.Ice));
+  if (!(Ice > 0))     return flash('Pick at least one ice.', 'bad');
+  if (Ice > db.stock) return flash(`Only ${db.stock} Ice are on hand right now.`, 'bad');
+  const when = new Date(d.when);
+  if (isNaN(when))      return flash('Choose a pickup date and time.', 'bad');
+  if (when.getTime() < Date.now() - 60e3) return flash('Pickup time is in the past.', 'bad');
+
+  const code = 'AKI-' + Math.floor(1000 + Math.random() * 9000);
+  db.reservations.push({
+    id: uid('res-'), accountId: acc.id, code, Ice,
+    total: Ice * db.price, method: d.method, when: when.toISOString(),
+    status: 'pending', createdAt: new Date().toISOString()
+  });
+  db.stock -= Ice;
+  db.route = 'reservations';
+  flash(`Reserved ${Ice} Ice for ${money(Ice * db.price)}. Code ${code}, held ${CONFIG.holdHours} hours.`, 'ok');
+}
+
+/* ---------- actions: admin ---------- */
+function saveInventory(d) {
+  const stock = Math.max(0, Math.floor(Number(d.stock)));
+  const capacity = Math.max(1, Math.floor(Number(d.capacity)));
+  const price = Math.max(0, Number(d.price));
+  db.stock = stock; db.capacity = capacity; db.price = price;
+  db.route = 'inventory';
+  flash('Inventory updated. The customer dashboard reads this immediately.', 'ok');
+}
+
+function adjustStock(by) {
+  db.stock = Math.max(0, db.stock + by);
+  flash(`Stock is now ${db.stock} Ice.`, 'ok');
+}
+
+function saveCosts(d) {
+  db.production = {
+    water: Number(d.water) || 0,
+    Ice: Math.max(1, Math.floor(Number(d.IceMade) || 1))
+  };
+  db.route = 'costs';
+  flash(`Cost per ice is ${money(costInfo().per)}.`, 'ok');
+}
+
+function setResStatus(id, status) {
+  const r = db.reservations.find(x => x.id === id);
+  if (!r) return;
+  if (status === 'picked-up' && r.status !== 'picked-up' && r.status !== 'cancelled') {
+    db.sales.push({ id: uid('sale-'), at: new Date().toISOString(), Ice: r.Ice, revenue: r.total, method: r.method });
+  }
+  if (status === 'cancelled' && (r.status === 'pending' || r.status === 'ready')) {
+    db.stock += r.Ice;
+    if (!db.admin) r.note = 'Cancelled by the customer, stock released';
+  }
+  r.status = status;
+  const labels = { ready: 'marked ready', 'picked-up': 'collected and recorded as a sale', cancelled: 'cancelled and released to stock' };
+  flash(`${r.code} ${labels[status]}.`, 'ok');
+}
+
+function toggleBlock(id) {
+  const a = db.accounts.find(x => x.id === id);
+  if (!a) return;
+  a.status = a.status === 'blocked' ? 'active' : 'blocked';
+  flash(`${a.phone} is now ${a.status}.`, 'ok');
+}
+
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+  const id = el.dataset.id;
+
+const rangeBtn = e.target.closest('[data-act="range"]');
+
+if(rangeBtn){
+    db.range = rangeBtn.dataset.range;
+    save();
+    render();
+    return;
+}
+
+  switch (act) {
+    case 'theme': {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, root.dataset.theme);
+      render();
+      break;
+    }
+
+case 'toggle-select':
+ db.selectMode = !db.selectMode;
+ save();
+ render();
+ break;
+
+ case 'delete-selected':
+ deleteSelectedReservations();
+ break;
+
+case 'admin-toggle':
+
+ if (db.admin) {
+   db.admin = false;
+   db.route = 'dashboard';
+ } else {
+   db.route = (db.route === 'gate') ? 'dashboard' : 'gate';
+ }
+
+ save();
+ render();
+ break;
+
+
+    case 'route':    setRoute(el.dataset.route); break;
+    case 'authtab':  db.authTab = el.dataset.tab; save(); render(); break;
+    case 'logout':   logout(); break;
+    case 'edit-account':
+ db.route = 'edit-account';
+ save();
+ render();
+ break;
+    case 'cancel-res': setResStatus(id, 'cancelled'); break;
+    case 'res-ready':  setResStatus(id, 'ready'); break;
+    case 'res-picked': setResStatus(id, 'picked-up'); break;
+    case 'res-cancel': setResStatus(id, 'cancelled'); break;
+    case 'block':      toggleBlock(id); break;
+    case 'adjust':     adjustStock(Number(el.dataset.by)); break;
+  }
+});
+
+document.addEventListener('submit', e => {
+  const form = e.target;
+  if (!form.dataset.act) return;
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form).entries());
+  switch (form.dataset.act) {
+    case 'login':     doLogin(data); break;
+    case 'register':  doRegister(data); break;
+    case 'gate':      doGate(data); break;
+    case 'reserve':   doReserve(data); break;
+    case 'inventory': saveInventory(data); break;
+    case 'costs':     saveCosts(data); break;
+  case 'save-profile': saveProfile(data); break;
+  }
+});
+
+function deleteSelectedReservations() {
+
+ const checked = [
+  ...document.querySelectorAll('.res-check:checked')
+ ].map(cb => cb.value);
+
+ if(!checked.length){
+  flash('Select at least one reservation.', 'bad');
+  return;
+ }
+
+ if(!confirm(`Delete ${checked.length} reservation(s)?`)){
+  return;
+ }
+
+db.reservations =
+ db.reservations.filter(
+  r => !checked.includes(r.id)
+ );
+
+ db.selectMode = false;
+
+ save();
+
+ flash(
+  `${checked.length} reservation(s) deleted.`,
+  'ok'
+ );
+}
+
+document.addEventListener('change', e => {
+
+ if (e.target.dataset.act === 'range') {
+  db.range = e.target.value;
+  save();
+  render();
+ }
+
+ if (e.target.id === 'method') {
+  const qrCard = document.getElementById('ewalletQR');
+
+  if (qrCard) {
+   qrCard.style.display =
+    e.target.value === 'E-wallet'
+    ? 'block'
+    : 'none';
+  }
+ }
+
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'Ice') {
+    const n = Math.max(0, Math.floor(Number(e.target.value) || 0));
+    const total = document.getElementById('total');
+    if (total) total.textContent = money(n * db.price);
+  }
+});
+
+/* ---------- boot ---------- */
+document.documentElement.dataset.theme = localStorage.getItem(THEME_KEY) || 'light';
+render();
+
+function deleteReservation(id) {
+
+ if(!confirm('Delete this reservation history?')){
+  return;
+ }
+
+ const index = db.reservations.findIndex(
+  r => r.id === id
+ );
+
+ if(index === -1) return;
+
+ db.reservations.splice(index, 1);
+
+ save();
+
+ flash(
+  'Reservation removed from history.',
+  'ok'
+ );
+
+}
+
+
+</script>
+</body>
+</html>
